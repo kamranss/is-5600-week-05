@@ -1,5 +1,6 @@
 const path = require('path')
 const Products = require('./products')
+const Orders = require('./orders')
 const autoCatch = require('./lib/auto-catch')
 
 /**
@@ -71,6 +72,7 @@ async function editProduct (req, res, next) {
 
 async function deleteProduct (req, res, next) {
   const response = await Products.destroy(req.params.id)
+  
   res.json(response)
 }
 
@@ -93,6 +95,18 @@ async function listOrders (req, res, next) {
   res.json(orders)
 }
 
+async function editOrder (req, res, next) {
+  const change = req.body
+  const order = await Orders.edit(req.params.id, change)
+  res.json(order)
+}
+
+async function deleteOrder (req, res, next) {
+  const response = await Orders.destroy(req.params.id)
+  res.json(response)
+}
+
+
 module.exports = autoCatch({
   handleRoot,
   listProducts,
@@ -101,5 +115,7 @@ module.exports = autoCatch({
   editProduct,
   deleteProduct,
   createOrder,
-  listOrders
+  listOrders,
+  editOrder,
+  deleteOrder
 });

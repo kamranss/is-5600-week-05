@@ -65,8 +65,27 @@ async function create (fields) {
 }
 
 
+async function edit (_id, change) {
+  const order = await get(_id)
+
+  Object.keys(change).forEach((key) => {
+    order[key] = change[key]
+  })
+
+  await order.save()
+
+  await order.populate('products')
+
+  return order
+}
+
+async function destroy (_id) {
+  return await Order.deleteOne({ _id })
+}
 module.exports = {
   list,
   get,
   create,
+  edit,
+  destroy
 }
